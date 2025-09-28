@@ -27,7 +27,7 @@ public class MultipleDbApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		User admin = User.builder()
 				.email("ruchita@gmail.com")
-				.username("Ruchita")
+				.userName("Ruchita")
 				.password("Telecom@2020")
 				.build();
 
@@ -36,8 +36,8 @@ public class MultipleDbApplication implements CommandLineRunner {
 
 
 		Product product= Product.builder()
-				.productname("Board")
-				.productcity("pune")
+				.productName("Board")
+				.productCity("pune")
 				.build();
 
 		Product save1 = productRepo.save(product);

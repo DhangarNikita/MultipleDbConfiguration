@@ -12,12 +12,11 @@ import lombok.*;
 @Setter
 @Getter
 @Builder
-
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    private String productname;
-    private String productcity;
-
+    private String productName;
+    private String productCity;
 }

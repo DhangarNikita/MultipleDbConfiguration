@@ -15,13 +15,13 @@ public class DataSourceConfig {
     @Primary
     //maps properties from application.properties to configure each data source
     @ConfigurationProperties(prefix = "spring.datasource.mysql")
-    public DataSource mysqlDataSource(){
+    public DataSource mysqlDataSource() {
         return DataSourceBuilder.create().build();
     }
 
     @Bean(name = "postgresDataSource")
     @ConfigurationProperties(prefix = "spring.datasource.postgres")
-    public DataSource postgresDataSource(){
+    public DataSource postgresDataSource() {
         return DataSourceBuilder.create().build();
     }
 }

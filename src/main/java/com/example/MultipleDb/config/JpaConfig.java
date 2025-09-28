@@ -17,13 +17,11 @@ import java.util.Map;
 
 @Configuration
 public class JpaConfig {
-
     @Primary
     @Bean(name = "mysqlEntityManagerFactory")
     public LocalContainerEntityManagerFactoryBean mysqlEntityManagerFactory(
-        EntityManagerFactoryBuilder builder,
-        @Qualifier("mysqlDataSource") DataSource dataSource){
-
+            EntityManagerFactoryBuilder builder,
+            @Qualifier("mysqlDataSource") DataSource dataSource) {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hibernate.hbm2ddl.auto", "update");
         properties.put("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect");
@@ -40,16 +38,12 @@ public class JpaConfig {
     @Bean(name = "postgresEntityManagerFactory")
     public LocalContainerEntityManagerFactoryBean postgresEntityManagerFactory(
             EntityManagerFactoryBuilder builder,
-            @Qualifier("postgresDataSource") DataSource dataSource)
-
-    {
-
+            @Qualifier("postgresDataSource") DataSource dataSource) {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hibernate.hbm2ddl.auto", "update");
         properties.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
         properties.put("hibernate.show_sql", true);
         properties.put("hibernate.formate_sql", true);
-
         return builder.
                 dataSource(dataSource).
                 packages("com.example.MultipleDb.postgres.entity").
@@ -60,14 +54,13 @@ public class JpaConfig {
     @Bean(name = "mysqlTransactionManager")
     public PlatformTransactionManager mysqlTransactionManager(
             @Qualifier("mysqlEntityManagerFactory") EntityManagerFactory factory
-    ){
+    ) {
         return new JpaTransactionManager(factory);
     }
 
     @Bean(name = "postgresTransactionManager")
     public PlatformTransactionManager postgresTransactionManager(
-            @Qualifier("postgresEntityManagerFactory") EntityManagerFactory factory
-    ){
+            @Qualifier("postgresEntityManagerFactory") EntityManagerFactory factory) {
         return new JpaTransactionManager(factory);
     }
 }
